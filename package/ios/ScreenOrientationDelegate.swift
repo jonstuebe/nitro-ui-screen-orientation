@@ -5,7 +5,7 @@ public import UIKit
 /// so the lock can't live in a `supportedInterfaceOrientations` override;
 /// UIKit asks the app delegate (before iOS 27) and the scene delegate (iOS 27
 /// and later) instead, and this module's subscribers answer there with
-/// `lockMask`. See ScreenOrientationSubscribers.swift.
+/// `lockMask`. See the README's "Native setup".
 ///
 /// Without a lock `supportedInterfaceOrientations` is the Info.plist's set, what UIKit uses when nobody answers.
 /// Main thread only, where UIKit asks and the module locks.
@@ -15,7 +15,7 @@ public enum ScreenOrientationDelegate {
   }
 
   /// The locked mask, already narrowed to the Info.plist's. `nil` when unlocked.
-  static var lockMask: UIInterfaceOrientationMask?
+  public internal(set) static var lockMask: UIInterfaceOrientationMask?
   /// The lock as it was asked for, for reading back.
   static var lock: OrientationLock = .default
 

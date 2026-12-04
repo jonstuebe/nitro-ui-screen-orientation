@@ -6,11 +6,10 @@ import type { OrientationState } from './types/OrientationState'
 export * from '#nitro/ScreenOrientation'
 
 /**
- * Reads, locks and watches the screen orientation. nitro-ui 0.3.0 has no
- * orientation API. Modelled on `expo-screen-orientation`.
+ * Reads, locks and watches the screen orientation. Modelled on `expo-screen-orientation`.
  *
  * iOS: the lock is the mask the app's scene and app delegates return (their
- * hooks call `ScreenOrientationDelegate`), applied with
+ * delegate methods return `ScreenOrientationDelegate.supportedInterfaceOrientations`), applied with
  * `setNeedsUpdateOfSupportedInterfaceOrientations` and
  * `UIWindowScene.requestGeometryUpdate`. Android: `Activity.requestedOrientation`.
  *

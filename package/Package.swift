@@ -3,7 +3,7 @@
 import Foundation
 import PackageDescription
 
-let name = "ScreenOrientation"
+let name = "NitroScreenOrientation"
 let generated = "nitrogen/generated"
 let nitroDependencies: [Target.Dependency] = [
   .product(name: "NitroModules", package: "nitro-core")
@@ -14,7 +14,7 @@ let cxxSettings: [CXXSetting] = [
   .disableWarning("nullability-extension"),
 ]
 let swiftSources = ["ios", "\(generated)/apple/swift"]
-let bridgeSources = ["c++", "ScreenOrientation-Swift-Cxx-Bridge.cpp", "ScreenOrientationAutolinking.cpp"]
+let bridgeSources = ["c++", "\(name)-Swift-Cxx-Bridge.cpp", "\(name)Autolinking.cpp"]
 // Handwritten C++ in cpp/ is shared with Android and compiles with the generated shared C++.
 let userCxxSources = ["cpp"].filter(exists)
 let cxxSources = ["\(generated)/shared/c++"] + userCxxSources
@@ -43,9 +43,7 @@ let package = Package(
     .library(name: name, targets: ["\(name)Cxx", name, "\(name)SwiftBridge"])
   ],
   dependencies: [
-    .package(path: "../nitro-core"),
-    // For the app and scene delegate subscriber protocols.
-    .package(path: "../app-applifecycle"),
+    .package(path: "../nitro-core")
   ],
   targets: [
     .target(
@@ -65,10 +63,7 @@ let package = Package(
     ),
     .target(
       name: name,
-      dependencies: [
-        .target(name: "\(name)AppleCxx"),
-        .product(name: "NitroLifecycleHooks", package: "app-applifecycle"),
-      ] + nitroDependencies,
+      dependencies: [.target(name: "\(name)AppleCxx")] + nitroDependencies,
       path: ".",
       exclude: excludes(in: ".", keeping: swiftSources),
       sources: swiftSources,

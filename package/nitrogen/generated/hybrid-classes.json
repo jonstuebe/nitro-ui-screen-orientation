@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "classes": {
+    "ScreenOrientation": {
+      "android": {
+        "implementation": {
+          "className": "HybridScreenOrientation"
+        },
+        "language": "kotlin"
+      },
+      "apple": {
+        "implementation": {
+          "className": "HybridScreenOrientation"
+        },
+        "language": "swift"
+      }
+    }
+  }
+}

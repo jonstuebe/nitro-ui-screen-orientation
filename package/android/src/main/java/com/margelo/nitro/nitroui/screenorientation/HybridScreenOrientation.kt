@@ -1,4 +1,4 @@
-package com.margelo.nitro.app.screenorientation
+package com.margelo.nitro.nitroui.screenorientation
 
 import android.content.Context
 import android.content.pm.ActivityInfo
