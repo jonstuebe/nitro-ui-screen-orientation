@@ -1,0 +1,6 @@
+{
+  "name": "ScreenOrientationExample",
+  "modules": [
+    "Modules/*"
+  ]
+}
