@@ -92,6 +92,9 @@ class HybridScreenOrientation : HybridScreenOrientationSpec(), ActivityAttachmen
     val key = Any()
     runOnMain {
       AndroidHost.register(this)
+      // Unwatched until now: the state now is the baseline, so the first report doesn't
+      // send the unchanged current state (listeners aren't called with it).
+      if (listeners.isEmpty()) lastReported = state()
       listeners[key] = listener
       startWatchingDisplay()
     }

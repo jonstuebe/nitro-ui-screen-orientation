@@ -72,7 +72,12 @@ final class HybridScreenOrientation: HybridScreenOrientationSpec {
 
   func addChangeListener(listener: any Callback<OrientationState, Void>) throws -> ListenerSubscription {
     let id = UUID()
-    onMain { self.listeners[id] = listener }
+    onMain {
+      // Nothing reported yet: the state now is the baseline, so the first change doesn't
+      // also send the unchanged current state (listeners aren't called with it).
+      if self.lastReported == nil { self.lastReported = self.state() }
+      self.listeners[id] = listener
+    }
     return ListenerSubscription(remove: .native { [weak self] in
       self?.onMain { _ = self?.listeners.removeValue(forKey: id) }
     })
