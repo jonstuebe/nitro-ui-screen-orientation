@@ -18,7 +18,7 @@ import {
   unlockAsync,
   useScreenOrientation,
 } from 'nitro-ui-screen-orientation'
-import { ScrollView, TapGestureRecognizer, Text, useColorScheme, useSafeAreaInsets, View } from 'nitro-ui-renderer'
+import { ScrollView, ScrollViewContent, TapGestureRecognizer, Text, useColorScheme, useSafeAreaInsets, View } from 'nitro-ui-renderer'
 
 const describeError = (error: unknown): string =>
   error instanceof ScreenOrientationError
@@ -76,8 +76,9 @@ const lockButtons: ReadonlyArray<readonly [OrientationLock, string]> = [
   ['all', 'Lock all'],
 ]
 
-function ScreenOrientationDemo() {
+function ScreenOrientationDemo({ onRemount }: { onRemount: () => void }) {
   const insets = useSafeAreaInsets()
+  const colorScheme = useColorScheme()
   const live = useScreenOrientation()
   const [heard, setHeard] = useState<OrientationState | null>(null)
   const [changes, setChanges] = useState(0)
@@ -110,8 +111,8 @@ function ScreenOrientationDemo() {
     )
 
   return (
-    <ScrollView layout={{ flex: 1 }}>
-      <View layout={{ paddingTop: insets.top + 12, paddingBottom: insets.bottom + 20, paddingHorizontal: 20, gap: 10 }}>
+    <ScrollView layout={{ flex: 1 }} style={{ background: colorScheme === 'dark' ? 'black' : 'white' }}>
+      <ScrollViewContent layout={{ paddingTop: insets.top + 12, paddingBottom: insets.bottom + 20, paddingHorizontal: 20, gap: 10 }}>
         <Text fontSize={28} color={0x0a84ffff}>
           nitro-ui-screen-orientation
         </Text>
@@ -126,6 +127,7 @@ function ScreenOrientationDemo() {
         {lockButtons.map(([lock, label]) => (
           <Button key={lock} label={label} onPress={() => run(() => lockAsync(lock), () => `Locked to ${lock}.`)} />
         ))}
+        <Button label="Lock default" onPress={() => run(() => lockAsync('default'), () => 'Locked to default.')} />
         <Button label="Unlock" onPress={() => run(unlockAsync, () => 'Unlocked (default).')} />
 
         <Section title="READ BACK AND LISTENER" />
@@ -143,18 +145,30 @@ function ScreenOrientationDemo() {
           }}
         />
 
+        <Button label="Remount this screen" onPress={onRemount} />
+
         <Section title="FAILURES" />
         <Button
           label="Lock portrait down (fails on iPhone)"
           onPress={() => run(() => lockAsync('portraitDown'), () => 'Locked to portraitDown.')}
         />
         <Button label={'Lock "other" (fails)'} onPress={() => run(() => lockAsync('other'), () => 'Locked to other?')} />
+        <Button label={'Lock "unknown" (fails)'} onPress={() => run(() => lockAsync('unknown'), () => 'Locked to unknown?')} />
+        <Button
+          label={'Supports "other"?'}
+          onPress={() => run(() => supportsOrientationLockAsync('other'), (supported) => `Supports other: ${supported}`)}
+        />
         <Line text="The lock outlives this screen: unlock before leaving." />
-      </View>
+      </ScrollViewContent>
     </ScrollView>
   )
 }
 
 export function App() {
-  return <ScreenOrientationDemo />
+  const [mount, setMount] = useState(0)
+  return (
+    <View layout={{ flex: 1 }}>
+      <ScreenOrientationDemo key={mount} onRemount={() => setMount((n) => n + 1)} />
+    </View>
+  )
 }
